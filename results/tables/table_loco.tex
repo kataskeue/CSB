@@ -1,0 +1,19 @@
+\begin{tabular}{llcccc}
+\toprule
+Environment & Method & $\sigma_{\min}$ & Eff.\ rank (/32) & Probe $R^2$ & 4-Step NMSE \\
+\midrule
+HalfCheetah-v5 & Naive & 0.0000 & 18.7 & 0.234 & 1.691 \\
+ & EMA & 0.0000 & 7.3 & 0.734 & 0.513 \\
+ & Trace & 0.0000 & 1.2 & 0.698 & 0.017 \\
+ & VICReg & 0.0009 & 14.1 & 0.933 & \textbf{0.052} \\
+ & Log-det & \textbf{0.0403} & 20.3 & \textbf{0.951} & 0.061 \\
+ & CSB (ours) & 0.0132 & \textbf{22.3} & 0.946 & 0.090 \\
+\midrule
+Hopper-v5 & Naive & 0.0000 & 11.6 & 0.710 & 3.187 \\
+ & EMA & 0.0000 & 5.8 & 0.979 & 0.158 \\
+ & Trace & 0.0000 & 1.0 & 0.942 & 0.002 \\
+ & VICReg & 0.0014 & 15.7 & 0.961 & 0.017 \\
+ & Log-det & \textbf{0.0795} & \textbf{22.4} & \textbf{0.984} & \textbf{0.015} \\
+ & CSB (ours) & 0.0194 & 18.9 & 0.981 & 0.029 \\
+\bottomrule
+\end{tabular}
