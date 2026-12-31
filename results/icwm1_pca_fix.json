@@ -1,0 +1,728 @@
+[
+  {
+    "cfg_id": "logdet_d16",
+    "method": "logdet",
+    "latent_dim": 16,
+    "seed": 0,
+    "lam": 0.2,
+    "mu": 0.02,
+    "probe_r2": 0.9970237671162988,
+    "sigma_min": 6.056300595639004,
+    "sigma_max": 28.67070303015968,
+    "trace": 245.17469313088557,
+    "erank": 14.63912341801531,
+    "active_dims": 16,
+    "cond_num": 4.734029062362717,
+    "zero_action": {
+      "success_rate": 0.0,
+      "final_dist": 0.27473612613976,
+      "init_dist": 0.27473612613976,
+      "init_within": 0
+    },
+    "full_space": {
+      "success_rate": 0.55,
+      "final_dist": 0.1313515213318169,
+      "init_dist": 0.27473612613976,
+      "init_within": 0
+    },
+    "pca": {
+      "k4": {
+        "success_rate": 0.85,
+        "final_dist": 0.03760061915963888,
+        "init_dist": 0.27473612613976,
+        "init_within": 0
+      },
+      "k6": {
+        "success_rate": 0.9,
+        "final_dist": 0.05253038220107555,
+        "init_dist": 0.27473612613976,
+        "init_within": 0
+      },
+      "k8": {
+        "success_rate": 0.9,
+        "final_dist": 0.04818236222490668,
+        "init_dist": 0.27473612613976,
+        "init_within": 0
+      }
+    },
+    "elapsed_s": 41.1
+  },
+  {
+    "cfg_id": "logdet_d16",
+    "method": "logdet",
+    "latent_dim": 16,
+    "seed": 1,
+    "lam": 0.2,
+    "mu": 0.02,
+    "probe_r2": 0.9977083053050734,
+    "sigma_min": 5.052224618987632,
+    "sigma_max": 31.680991662578275,
+    "trace": 262.1782195306222,
+    "erank": 14.5202984192001,
+    "active_dims": 16,
+    "cond_num": 6.270701334915417,
+    "zero_action": {
+      "success_rate": 0.0,
+      "final_dist": 0.23488238397985697,
+      "init_dist": 0.23488238397985697,
+      "init_within": 0
+    },
+    "full_space": {
+      "success_rate": 0.7,
+      "final_dist": 0.09491446018218994,
+      "init_dist": 0.23488238397985697,
+      "init_within": 0
+    },
+    "pca": {
+      "k4": {
+        "success_rate": 0.55,
+        "final_dist": 0.08024919154122472,
+        "init_dist": 0.23488238397985697,
+        "init_within": 0
+      },
+      "k6": {
+        "success_rate": 0.75,
+        "final_dist": 0.04842992145568133,
+        "init_dist": 0.23488238397985697,
+        "init_within": 0
+      },
+      "k8": {
+        "success_rate": 0.7,
+        "final_dist": 0.05465473588556051,
+        "init_dist": 0.23488238397985697,
+        "init_within": 0
+      }
+    },
+    "elapsed_s": 41.7
+  },
+  {
+    "cfg_id": "logdet_d16",
+    "method": "logdet",
+    "latent_dim": 16,
+    "seed": 2,
+    "lam": 0.2,
+    "mu": 0.02,
+    "probe_r2": 0.9967855146783812,
+    "sigma_min": 5.50417702615104,
+    "sigma_max": 31.621952846526067,
+    "trace": 245.46844775672116,
+    "erank": 14.53891235239287,
+    "active_dims": 16,
+    "cond_num": 5.7450828155210445,
+    "zero_action": {
+      "success_rate": 0.0,
+      "final_dist": 0.21674029417335988,
+      "init_dist": 0.21674029417335988,
+      "init_within": 0
+    },
+    "full_space": {
+      "success_rate": 0.65,
+      "final_dist": 0.09750708416104317,
+      "init_dist": 0.21674029417335988,
+      "init_within": 0
+    },
+    "pca": {
+      "k4": {
+        "success_rate": 0.5,
+        "final_dist": 0.08293941915035248,
+        "init_dist": 0.21674029417335988,
+        "init_within": 0
+      },
+      "k6": {
+        "success_rate": 0.7,
+        "final_dist": 0.059843023866415025,
+        "init_dist": 0.21674029417335988,
+        "init_within": 0
+      },
+      "k8": {
+        "success_rate": 0.7,
+        "final_dist": 0.06471379743888975,
+        "init_dist": 0.21674029417335988,
+        "init_within": 0
+      }
+    },
+    "elapsed_s": 39.1
+  },
+  {
+    "cfg_id": "csb_d16",
+    "method": "csb",
+    "latent_dim": 16,
+    "seed": 0,
+    "lam": 0.05,
+    "tau": 0.05,
+    "mu": 0.01,
+    "probe_r2": 0.9948797268744014,
+    "sigma_min": 0.05019436571656677,
+    "sigma_max": 0.2651363621263134,
+    "trace": 1.9392575635595901,
+    "erank": 14.444865142295058,
+    "active_dims": 16,
+    "cond_num": 5.282193695273741,
+    "zero_action": {
+      "success_rate": 0.0,
+      "final_dist": 0.27473612613976,
+      "init_dist": 0.27473612613976,
+      "init_within": 0
+    },
+    "full_space": {
+      "success_rate": 0.75,
+      "final_dist": 0.08396793212741613,
+      "init_dist": 0.27473612613976,
+      "init_within": 0
+    },
+    "pca": {
+      "k4": {
+        "success_rate": 0.85,
+        "final_dist": 0.03982877479866147,
+        "init_dist": 0.27473612613976,
+        "init_within": 0
+      },
+      "k6": {
+        "success_rate": 1.0,
+        "final_dist": 0.02666473123244941,
+        "init_dist": 0.27473612613976,
+        "init_within": 0
+      },
+      "k8": {
+        "success_rate": 0.85,
+        "final_dist": 0.036777220806106924,
+        "init_dist": 0.27473612613976,
+        "init_within": 0
+      }
+    },
+    "elapsed_s": 42.5
+  },
+  {
+    "cfg_id": "csb_d16",
+    "method": "csb",
+    "latent_dim": 16,
+    "seed": 1,
+    "lam": 0.05,
+    "tau": 0.05,
+    "mu": 0.01,
+    "probe_r2": 0.9982187496011153,
+    "sigma_min": 0.049509167463743134,
+    "sigma_max": 0.2846506558389656,
+    "trace": 2.223615290666874,
+    "erank": 14.43672377254412,
+    "active_dims": 16,
+    "cond_num": 5.749453493586269,
+    "zero_action": {
+      "success_rate": 0.0,
+      "final_dist": 0.23488238397985697,
+      "init_dist": 0.23488238397985697,
+      "init_within": 0
+    },
+    "full_space": {
+      "success_rate": 0.75,
+      "final_dist": 0.08875542804598809,
+      "init_dist": 0.23488238397985697,
+      "init_within": 0
+    },
+    "pca": {
+      "k4": {
+        "success_rate": 0.5,
+        "final_dist": 0.0922331833280623,
+        "init_dist": 0.23488238397985697,
+        "init_within": 0
+      },
+      "k6": {
+        "success_rate": 0.7,
+        "final_dist": 0.059075342025607824,
+        "init_dist": 0.23488238397985697,
+        "init_within": 0
+      },
+      "k8": {
+        "success_rate": 0.75,
+        "final_dist": 0.045806560385972264,
+        "init_dist": 0.23488238397985697,
+        "init_within": 0
+      }
+    },
+    "elapsed_s": 41.8
+  },
+  {
+    "cfg_id": "csb_d16",
+    "method": "csb",
+    "latent_dim": 16,
+    "seed": 2,
+    "lam": 0.05,
+    "tau": 0.05,
+    "mu": 0.01,
+    "probe_r2": 0.9881521005222422,
+    "sigma_min": 0.05418334261875264,
+    "sigma_max": 0.2722107225632943,
+    "trace": 2.0406164859436386,
+    "erank": 14.271021806448179,
+    "active_dims": 16,
+    "cond_num": 5.023882053173354,
+    "zero_action": {
+      "success_rate": 0.0,
+      "final_dist": 0.21674029417335988,
+      "init_dist": 0.21674029417335988,
+      "init_within": 0
+    },
+    "full_space": {
+      "success_rate": 0.7,
+      "final_dist": 0.06810220535844565,
+      "init_dist": 0.21674029417335988,
+      "init_within": 0
+    },
+    "pca": {
+      "k4": {
+        "success_rate": 0.65,
+        "final_dist": 0.06946467394009233,
+        "init_dist": 0.21674029417335988,
+        "init_within": 0
+      },
+      "k6": {
+        "success_rate": 0.6,
+        "final_dist": 0.07285203635692597,
+        "init_dist": 0.21674029417335988,
+        "init_within": 0
+      },
+      "k8": {
+        "success_rate": 0.75,
+        "final_dist": 0.06568982629105449,
+        "init_dist": 0.21674029417335988,
+        "init_within": 0
+      }
+    },
+    "elapsed_s": 42.3
+  },
+  {
+    "cfg_id": "logdet_d128",
+    "method": "logdet",
+    "latent_dim": 128,
+    "seed": 0,
+    "lam": 0.00125,
+    "mu": 0.02,
+    "probe_r2": 0.9994205749269295,
+    "sigma_min": 5.033704511269644e-05,
+    "sigma_max": 0.15708178704398398,
+    "trace": 1.170361859218103,
+    "erank": 31.45323809986294,
+    "active_dims": 128,
+    "cond_num": 3120.600080761663,
+    "zero_action": {
+      "success_rate": 0.0,
+      "final_dist": 0.27473612613976,
+      "init_dist": 0.27473612613976,
+      "init_within": 0
+    },
+    "full_space": {
+      "success_rate": 0.0,
+      "final_dist": 0.2034976575523615,
+      "init_dist": 0.27473612613976,
+      "init_within": 0
+    },
+    "pca": {
+      "k4": {
+        "success_rate": 0.2,
+        "final_dist": 0.13762599164620043,
+        "init_dist": 0.27473612613976,
+        "init_within": 0
+      },
+      "k6": {
+        "success_rate": 0.3,
+        "final_dist": 0.10993833974935115,
+        "init_dist": 0.27473612613976,
+        "init_within": 0
+      },
+      "k8": {
+        "success_rate": 0.35,
+        "final_dist": 0.11545849526301026,
+        "init_dist": 0.27473612613976,
+        "init_within": 0
+      }
+    },
+    "elapsed_s": 45.5
+  },
+  {
+    "cfg_id": "logdet_d128",
+    "method": "logdet",
+    "latent_dim": 128,
+    "seed": 1,
+    "lam": 0.00125,
+    "mu": 0.02,
+    "probe_r2": 0.9991538221744293,
+    "sigma_min": 6.458630706861313e-05,
+    "sigma_max": 0.18310893188634023,
+    "trace": 1.3883584136101597,
+    "erank": 33.40107947931501,
+    "active_dims": 128,
+    "cond_num": 2835.104532169874,
+    "zero_action": {
+      "success_rate": 0.0,
+      "final_dist": 0.23488238397985697,
+      "init_dist": 0.23488238397985697,
+      "init_within": 0
+    },
+    "full_space": {
+      "success_rate": 0.3,
+      "final_dist": 0.1346070702187717,
+      "init_dist": 0.23488238397985697,
+      "init_within": 0
+    },
+    "pca": {
+      "k4": {
+        "success_rate": 0.3,
+        "final_dist": 0.1564059498719871,
+        "init_dist": 0.23488238397985697,
+        "init_within": 0
+      },
+      "k6": {
+        "success_rate": 0.35,
+        "final_dist": 0.13180307040456682,
+        "init_dist": 0.23488238397985697,
+        "init_within": 0
+      },
+      "k8": {
+        "success_rate": 0.45,
+        "final_dist": 0.1183981753885746,
+        "init_dist": 0.23488238397985697,
+        "init_within": 0
+      }
+    },
+    "elapsed_s": 44.2
+  },
+  {
+    "cfg_id": "logdet_d128",
+    "method": "logdet",
+    "latent_dim": 128,
+    "seed": 2,
+    "lam": 0.00125,
+    "mu": 0.02,
+    "probe_r2": 0.999177917532904,
+    "sigma_min": 4.4004620833484964e-05,
+    "sigma_max": 0.18028968378830734,
+    "trace": 1.3307414009972378,
+    "erank": 31.137798423250196,
+    "active_dims": 128,
+    "cond_num": 4097.062544193481,
+    "zero_action": {
+      "success_rate": 0.0,
+      "final_dist": 0.21674029417335988,
+      "init_dist": 0.21674029417335988,
+      "init_within": 0
+    },
+    "full_space": {
+      "success_rate": 0.35,
+      "final_dist": 0.12453249860554934,
+      "init_dist": 0.21674029417335988,
+      "init_within": 0
+    },
+    "pca": {
+      "k4": {
+        "success_rate": 0.55,
+        "final_dist": 0.0870350917801261,
+        "init_dist": 0.21674029417335988,
+        "init_within": 0
+      },
+      "k6": {
+        "success_rate": 0.5,
+        "final_dist": 0.09017050135880708,
+        "init_dist": 0.21674029417335988,
+        "init_within": 0
+      },
+      "k8": {
+        "success_rate": 0.35,
+        "final_dist": 0.1109934562817216,
+        "init_dist": 0.21674029417335988,
+        "init_within": 0
+      }
+    },
+    "elapsed_s": 38.0
+  },
+  {
+    "cfg_id": "csb_d128",
+    "method": "csb",
+    "latent_dim": 128,
+    "seed": 0,
+    "lam": 0.00625,
+    "tau": 7.8125e-05,
+    "mu": 0.005,
+    "probe_r2": 0.9959524296396794,
+    "sigma_min": 1.002161738110524e-05,
+    "sigma_max": 0.010195493644742709,
+    "trace": 0.11295056994705555,
+    "erank": 56.58157687095772,
+    "active_dims": 128,
+    "cond_num": 1017.3501199482326,
+    "zero_action": {
+      "success_rate": 0.0,
+      "final_dist": 0.27473612613976,
+      "init_dist": 0.27473612613976,
+      "init_within": 0
+    },
+    "full_space": {
+      "success_rate": 0.05,
+      "final_dist": 0.26136697791516783,
+      "init_dist": 0.27473612613976,
+      "init_within": 0
+    },
+    "pca": {
+      "k4": {
+        "success_rate": 0.0,
+        "final_dist": 0.2438981391489506,
+        "init_dist": 0.27473612613976,
+        "init_within": 0
+      },
+      "k6": {
+        "success_rate": 0.0,
+        "final_dist": 0.24446853771805763,
+        "init_dist": 0.27473612613976,
+        "init_within": 0
+      },
+      "k8": {
+        "success_rate": 0.0,
+        "final_dist": 0.22746534198522567,
+        "init_dist": 0.27473612613976,
+        "init_within": 0
+      }
+    },
+    "elapsed_s": 54.1
+  },
+  {
+    "cfg_id": "csb_d128",
+    "method": "csb",
+    "latent_dim": 128,
+    "seed": 1,
+    "lam": 0.00625,
+    "tau": 7.8125e-05,
+    "mu": 0.005,
+    "probe_r2": 0.9960406298448718,
+    "sigma_min": 1.6066588660700224e-05,
+    "sigma_max": 0.01833022669196212,
+    "trace": 0.14944310364412713,
+    "erank": 51.166841939467936,
+    "active_dims": 128,
+    "cond_num": 1140.891017942028,
+    "zero_action": {
+      "success_rate": 0.0,
+      "final_dist": 0.23488238397985697,
+      "init_dist": 0.23488238397985697,
+      "init_within": 0
+    },
+    "full_space": {
+      "success_rate": 0.1,
+      "final_dist": 0.21977589325979352,
+      "init_dist": 0.23488238397985697,
+      "init_within": 0
+    },
+    "pca": {
+      "k4": {
+        "success_rate": 0.15,
+        "final_dist": 0.15201271092519164,
+        "init_dist": 0.23488238397985697,
+        "init_within": 0
+      },
+      "k6": {
+        "success_rate": 0.1,
+        "final_dist": 0.20609366334974766,
+        "init_dist": 0.23488238397985697,
+        "init_within": 0
+      },
+      "k8": {
+        "success_rate": 0.05,
+        "final_dist": 0.239087450876832,
+        "init_dist": 0.23488238397985697,
+        "init_within": 0
+      }
+    },
+    "elapsed_s": 53.1
+  },
+  {
+    "cfg_id": "csb_d128",
+    "method": "csb",
+    "latent_dim": 128,
+    "seed": 2,
+    "lam": 0.00625,
+    "tau": 7.8125e-05,
+    "mu": 0.005,
+    "probe_r2": 0.9958048941585621,
+    "sigma_min": 1.4142960799811201e-05,
+    "sigma_max": 0.011219160112904808,
+    "trace": 0.11385092666920874,
+    "erank": 57.28182529708019,
+    "active_dims": 128,
+    "cond_num": 793.2681332931769,
+    "zero_action": {
+      "success_rate": 0.0,
+      "final_dist": 0.21674029417335988,
+      "init_dist": 0.21674029417335988,
+      "init_within": 0
+    },
+    "full_space": {
+      "success_rate": 0.05,
+      "final_dist": 0.18411747179925442,
+      "init_dist": 0.21674029417335988,
+      "init_within": 0
+    },
+    "pca": {
+      "k4": {
+        "success_rate": 0.05,
+        "final_dist": 0.21155126802623272,
+        "init_dist": 0.21674029417335988,
+        "init_within": 0
+      },
+      "k6": {
+        "success_rate": 0.2,
+        "final_dist": 0.17379798693582416,
+        "init_dist": 0.21674029417335988,
+        "init_within": 0
+      },
+      "k8": {
+        "success_rate": 0.1,
+        "final_dist": 0.18355886302888394,
+        "init_dist": 0.21674029417335988,
+        "init_within": 0
+      }
+    },
+    "elapsed_s": 50.2
+  },
+  {
+    "cfg_id": "vicreg_d128",
+    "method": "vicreg",
+    "latent_dim": 128,
+    "seed": 0,
+    "var_w": 1.0,
+    "cov_w": 0.04,
+    "probe_r2": 0.9990664990151632,
+    "sigma_min": 4.879616703471379e-06,
+    "sigma_max": 10.658165495972444,
+    "trace": 125.34840179612716,
+    "erank": 25.07743825808038,
+    "active_dims": 64,
+    "cond_num": 2184221.8648834,
+    "zero_action": {
+      "success_rate": 0.0,
+      "final_dist": 0.27473612613976,
+      "init_dist": 0.27473612613976,
+      "init_within": 0
+    },
+    "full_space": {
+      "success_rate": 0.6,
+      "final_dist": 0.14651035852730274,
+      "init_dist": 0.27473612613976,
+      "init_within": 0
+    },
+    "pca": {
+      "k4": {
+        "success_rate": 0.4,
+        "final_dist": 0.10995616046711802,
+        "init_dist": 0.27473612613976,
+        "init_within": 0
+      },
+      "k6": {
+        "success_rate": 0.6,
+        "final_dist": 0.10408000433817506,
+        "init_dist": 0.27473612613976,
+        "init_within": 0
+      },
+      "k8": {
+        "success_rate": 0.55,
+        "final_dist": 0.1349940956570208,
+        "init_dist": 0.27473612613976,
+        "init_within": 0
+      }
+    },
+    "elapsed_s": 41.5
+  },
+  {
+    "cfg_id": "vicreg_d128",
+    "method": "vicreg",
+    "latent_dim": 128,
+    "seed": 1,
+    "var_w": 1.0,
+    "cov_w": 0.04,
+    "probe_r2": 0.9984016816915773,
+    "sigma_min": 6.296374061599075e-06,
+    "sigma_max": 10.465897166408384,
+    "trace": 127.0806085163014,
+    "erank": 25.785815326602794,
+    "active_dims": 67,
+    "cond_num": 1662210.196538162,
+    "zero_action": {
+      "success_rate": 0.0,
+      "final_dist": 0.23488238397985697,
+      "init_dist": 0.23488238397985697,
+      "init_within": 0
+    },
+    "full_space": {
+      "success_rate": 0.55,
+      "final_dist": 0.14424580493941902,
+      "init_dist": 0.23488238397985697,
+      "init_within": 0
+    },
+    "pca": {
+      "k4": {
+        "success_rate": 0.2,
+        "final_dist": 0.1663461714051664,
+        "init_dist": 0.23488238397985697,
+        "init_within": 0
+      },
+      "k6": {
+        "success_rate": 0.15,
+        "final_dist": 0.17902376502752304,
+        "init_dist": 0.23488238397985697,
+        "init_within": 0
+      },
+      "k8": {
+        "success_rate": 0.3,
+        "final_dist": 0.16750185852870345,
+        "init_dist": 0.23488238397985697,
+        "init_within": 0
+      }
+    },
+    "elapsed_s": 39.7
+  },
+  {
+    "cfg_id": "vicreg_d128",
+    "method": "vicreg",
+    "latent_dim": 128,
+    "seed": 2,
+    "var_w": 1.0,
+    "cov_w": 0.04,
+    "probe_r2": 0.9987552175291956,
+    "sigma_min": 4.559656161357431e-06,
+    "sigma_max": 9.640692807539745,
+    "trace": 119.25383555328105,
+    "erank": 24.81753585117135,
+    "active_dims": 64,
+    "cond_num": 2114346.4477088256,
+    "zero_action": {
+      "success_rate": 0.0,
+      "final_dist": 0.21674029417335988,
+      "init_dist": 0.21674029417335988,
+      "init_within": 0
+    },
+    "full_space": {
+      "success_rate": 0.55,
+      "final_dist": 0.12385814106091857,
+      "init_dist": 0.21674029417335988,
+      "init_within": 0
+    },
+    "pca": {
+      "k4": {
+        "success_rate": 0.35,
+        "final_dist": 0.1396694477647543,
+        "init_dist": 0.21674029417335988,
+        "init_within": 0
+      },
+      "k6": {
+        "success_rate": 0.4,
+        "final_dist": 0.11818897174671292,
+        "init_dist": 0.21674029417335988,
+        "init_within": 0
+      },
+      "k8": {
+        "success_rate": 0.55,
+        "final_dist": 0.07951909080147743,
+        "init_dist": 0.21674029417335988,
+        "init_within": 0
+      }
+    },
+    "elapsed_s": 39.2
+  }
+]

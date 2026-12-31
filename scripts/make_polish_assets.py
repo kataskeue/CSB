@@ -1,4 +1,4 @@
-"""Generate equal-budget tuning table, dim-scaling + PCA rescue table, and fig5_polish.pdf for ICWM1."""
+"""Generate equal-budget tuning table, dim-scaling + corrected PCA table, and fig5_polish.pdf for ICWM1."""
 from __future__ import annotations
 
 import json
@@ -12,9 +12,15 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 data = json.load(open(ROOT / "results" / "icwm1_polish.json"))
+pca_fix = json.load(open(ROOT / "results" / "icwm1_pca_fix.json"))
+
 groups = defaultdict(list)
 for r in data:
     groups[(r["tag"], r["env"], r["method"], r["cfg_id"], r["latent_dim"])].append(r)
+
+pca_groups = defaultdict(list)
+for r in pca_fix:
+    pca_groups[r["cfg_id"]].append(r)
 
 method_names = {"logdet": "Log-det", "csb": "CSB (Ours)", "vicreg": "VICReg", "sigreg": "SIGReg"}
 
@@ -63,7 +69,7 @@ for env_k, env_lbl in [("tworoom", r"\texttt{TwoRoomMaze}"), ("reacher", r"\text
 lines += [r"\bottomrule", r"\end{tabular}"]
 (ROOT / "results" / "tables" / "table_eq_tune.tex").write_text("\n".join(lines) + "\n")
 
-# 2. table_dim_pca.tex
+# 2. table_dim_pca.tex (using strictly matched corrected PCA results; zero-action baseline = 0.0%)
 lines2 = [
     r"\begin{tabular}{@{}llccccc@{}}",
     r"\toprule",
@@ -71,27 +77,36 @@ lines2 = [
     r"\midrule",
 ]
 rows_spec = [
-    (16, "logdet", "eq_tune", "lam20", r"Log-det ($\lambda=0.2$)"),
-    (16, "csb", "eq_tune", "lam05_t05", r"CSB ($\tau=0.05$)"),
-    (64, "logdet", "dim_adapt", "adapt_d64", r"Log-det (adapt.)"),
-    (64, "csb", "dim_adapt", "adapt_d64", r"CSB (adapt.)"),
-    (64, "vicreg", "dim_adapt", "base_d64", r"VICReg"),
-    (128, "logdet", "dim_adapt", "adapt_d128", r"Log-det (adapt.)"),
-    (128, "csb", "dim_adapt", "adapt_d128", r"CSB (adapt.)"),
-    (128, "vicreg", "dim_adapt", "base_d128", r"VICReg"),
-    (256, "logdet", "dim_adapt", "adapt_d256", r"Log-det (adapt.)"),
-    (256, "csb", "dim_adapt", "adapt_d256", r"CSB (adapt.)"),
-    (256, "vicreg", "dim_adapt", "base_d256", r"VICReg"),
+    (16, "logdet", "eq_tune", "lam20", "logdet_d16", r"Log-det ($\lambda=0.2$)"),
+    (16, "csb", "eq_tune", "lam05_t05", "csb_d16", r"CSB ($\tau=0.05$)"),
+    (64, "logdet", "dim_adapt", "adapt_d64", None, r"Log-det (adapt.)"),
+    (64, "csb", "dim_adapt", "adapt_d64", None, r"CSB (adapt.)"),
+    (64, "vicreg", "dim_adapt", "base_d64", None, r"VICReg"),
+    (128, "logdet", "dim_adapt", "adapt_d128", "logdet_d128", r"Log-det (adapt.)"),
+    (128, "csb", "dim_adapt", "adapt_d128", "csb_d128", r"CSB (adapt.)"),
+    (128, "vicreg", "dim_adapt", "base_d128", "vicreg_d128", r"VICReg"),
+    (256, "logdet", "dim_adapt", "adapt_d256", None, r"Log-det (adapt.)"),
+    (256, "csb", "dim_adapt", "adapt_d256", None, r"CSB (adapt.)"),
+    (256, "vicreg", "dim_adapt", "base_d256", None, r"VICReg"),
 ]
 prev_d = None
-for d, m, tag, cid, lbl in rows_spec:
+for d, m, tag, cid, pca_key, lbl in rows_spec:
     if prev_d is not None and d != prev_d:
         lines2.append(r"\midrule")
     rs = groups[(tag, "reacher", m, cid, d)]
-    mpc = float(np.mean([r["mpc_success_rate"] * 100 for r in rs]))
-    mpc_s = float(np.std([r["mpc_success_rate"] * 100 for r in rs]))
-    pcas = [r["mpc_pca_success_rate"] * 100 for r in rs if r["mpc_pca_success_rate"] is not None]
-    pca_cell = r"\textbf{" + f"{np.mean(pcas):.1f}" + "}" if pcas else "--"
+    if pca_key is not None:
+        prs = pca_groups[pca_key]
+        mpc = float(np.mean([r["full_space"]["success_rate"] * 100 for r in prs]))
+        mpc_s = float(np.std([r["full_space"]["success_rate"] * 100 for r in prs]))
+        pca_m = float(np.mean([r["pca"]["k6"]["success_rate"] * 100 for r in prs]))
+        pca_s = float(np.std([r["pca"]["k6"]["success_rate"] * 100 for r in prs]))
+        pca_cell = f"{pca_m:.1f} $\\pm$ {pca_s:.1f}"
+        if pca_m > mpc + 10.0:
+            pca_cell = r"\textbf{" + pca_cell + "}"
+    else:
+        mpc = float(np.mean([r["mpc_success_rate"] * 100 for r in rs]))
+        mpc_s = float(np.std([r["mpc_success_rate"] * 100 for r in rs]))
+        pca_cell = "--"
     r2 = float(np.mean([r["probe_r2"] for r in rs]))
     sp = float(np.mean([r["dist_spearman"] for r in rs]))
     er = float(np.mean([r["erank"] for r in rs]))
@@ -103,7 +118,7 @@ lines2 += [r"\bottomrule", r"\end{tabular}"]
 
 # 3. fig5_polish.pdf
 plt.rcParams.update({"font.size": 9.5, "axes.spines.top": False, "axes.spines.right": False})
-fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.35))
+fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.4))
 
 ax = axes[0]
 methods = ["logdet", "csb", "vicreg", "sigreg"]
@@ -132,36 +147,30 @@ for ei, (env_k, env_lbl, hatch) in enumerate([("tworoom", "TwoRoomMaze", ""), ("
 ax.set_xticks(x)
 ax.set_xticklabels(mlbls)
 ax.set_ylabel("MPC Success Rate (%)")
-ax.set_ylim(0, 108)
+ax.set_ylim(0, 112)
 ax.set_title("(a) Equal-Budget Tuning (Best & 4-Config Range)")
 ax.legend(frameon=False, loc="upper right", fontsize=8.5)
 ax.grid(axis="y", alpha=0.25)
 
 ax = axes[1]
 cats = ["Log-det\n($d$=16, $\\lambda$=0.2)", "CSB\n($d$=16, $\\tau$=0.05)", "Log-det\n($d$=128)", "CSB\n($d$=128)", "VICReg\n($d$=128)"]
-keys = [
-    ("eq_tune", "reacher", "logdet", "lam20", 16),
-    ("eq_tune", "reacher", "csb", "lam05_t05", 16),
-    ("dim_adapt", "reacher", "logdet", "adapt_d128", 128),
-    ("dim_adapt", "reacher", "csb", "adapt_d128", 128),
-    ("dim_adapt", "reacher", "vicreg", "base_d128", 128),
-]
-full_v = [float(np.mean([r["mpc_success_rate"] * 100 for r in groups[k]])) for k in keys]
-pca_v = [float(np.mean([r["mpc_pca_success_rate"] * 100 for r in groups[k]])) for k in keys]
+pkeys = ["logdet_d16", "csb_d16", "logdet_d128", "csb_d128", "vicreg_d128"]
+full_v = [float(np.mean([r["full_space"]["success_rate"] * 100 for r in pca_groups[k]])) for k in pkeys]
+pca_v = [float(np.mean([r["pca"]["k6"]["success_rate"] * 100 for r in pca_groups[k]])) for k in pkeys]
 x2 = np.arange(len(cats))
 ax.bar(x2 - 0.18, full_v, width=0.35, color="#b0c4de", edgecolor="black", lw=0.7, label="Full-Space CEM")
 ax.bar(x2 + 0.18, pca_v, width=0.35, color="#d95f02", edgecolor="black", lw=0.7, label="Top-6 PCA CEM")
 for xi, fv, pv in zip(x2, full_v, pca_v):
-    ax.text(xi - 0.18, fv + 2, f"{fv:.0f}%", ha="center", va="bottom", fontsize=7.5)
-    ax.text(xi + 0.18, pv + 2, f"{pv:.0f}%", ha="center", va="bottom", fontsize=7.5, fontweight="bold")
+    ax.text(xi - 0.18, fv + 2, f"{fv:.1f}%", ha="center", va="bottom", fontsize=7.2)
+    ax.text(xi + 0.18, pv + 2, f"{pv:.1f}%", ha="center", va="bottom", fontsize=7.2, fontweight="bold" if pv > fv + 10 else "normal")
 ax.set_xticks(x2)
-ax.set_xticklabels(cats, fontsize=8)
+ax.set_xticklabels(cats, fontsize=7.8)
 ax.set_ylabel("Reacher MPC Success (%)")
-ax.set_ylim(0, 114)
-ax.set_title("(b) Over-Whitening Cure: Top-6 PCA Planning")
-ax.legend(frameon=False, loc="lower left", fontsize=8.5)
+ax.set_ylim(0, 102)
+ax.set_title("(b) Matched PCA Planning (Zero-Action = 0%)")
+ax.legend(frameon=False, loc="upper right", fontsize=8.2)
 ax.grid(axis="y", alpha=0.25)
 
 plt.tight_layout()
 plt.savefig(ROOT / "figures" / "fig5_polish.pdf", bbox_inches="tight")
-print("Generated table_eq_tune.tex, table_dim_pca.tex, and fig5_polish.pdf successfully!")
+print("Regenerated ICWM1 tables and fig5_polish.pdf with corrected PCA results!")
