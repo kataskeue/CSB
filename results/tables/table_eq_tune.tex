@@ -1,0 +1,15 @@
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Env & Method & Best Config (of 4) & Best MPC (\%) & Range (4 cfgs) & Probe $R^2$ & Dist.\ $\rho_s$ \\
+\midrule
+\texttt{TwoRoomMaze} & Log-det & $\lambda=0.002$ & \textbf{90.0 $\pm$ 8.2} & 60.0--90.0 & 0.993 & 0.656 \\
+ & CSB (Ours) & $\lambda=0.05,\tau=0.05$ & 53.3 $\pm$ 11.8 & 40.0--53.3 & 0.970 & 0.551 \\
+ & VICReg & $w_v=0.1$ & 80.0 $\pm$ 24.8 & 46.7--80.0 & 0.971 & 0.792 \\
+ & SIGReg & $\lambda=5.0$ & 33.3 $\pm$ 6.2 & 10.0--33.3 & 0.943 & 0.258 \\
+\midrule
+\texttt{Reacher-v5} & Log-det & $\lambda=0.002$ & 85.0 $\pm$ 0.0 & 63.3--85.0 & 0.995 & 0.481 \\
+ & CSB (Ours) & $\lambda=0.01,\tau=0.005$ & 78.3 $\pm$ 17.0 & 73.3--78.3 & 0.993 & 0.564 \\
+ & VICReg & $w_v=0.5$ & \textbf{93.3 $\pm$ 6.2} & 43.3--93.3 & 0.997 & 0.470 \\
+ & SIGReg & $\lambda=0.5$ & 85.0 $\pm$ 7.1 & 75.0--85.0 & 0.998 & 0.449 \\
+\bottomrule
+\end{tabular}

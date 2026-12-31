@@ -1,0 +1,20 @@
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Dim $d$ & Method & Full-Space MPC (\%) & Top-6 PCA MPC (\%) & Probe $R^2$ & Dist.\ $\rho_s$ & Eff.\ Rank \\
+\midrule
+16 & Log-det ($\lambda=0.2$) & 63.3 $\pm$ 6.2 & \textbf{100.0} & 0.997 & 0.352 & 14.6 \\
+ & CSB ($\tau=0.05$) & 73.3 $\pm$ 2.4 & \textbf{100.0} & 0.994 & 0.384 & 14.4 \\
+\midrule
+64 & Log-det (adapt.) & 81.7 $\pm$ 6.2 & -- & 0.999 & 0.394 & 26.8 \\
+ & CSB (adapt.) & 13.3 $\pm$ 8.5 & -- & 0.999 & 0.343 & 27.9 \\
+ & VICReg & 61.7 $\pm$ 6.2 & -- & 0.998 & 0.231 & 20.1 \\
+\midrule
+128 & Log-det (adapt.) & 21.7 $\pm$ 15.5 & \textbf{98.3} & 0.999 & 0.412 & 32.0 \\
+ & CSB (adapt.) & 6.7 $\pm$ 2.4 & \textbf{98.3} & 0.996 & 0.162 & 55.0 \\
+ & VICReg & 56.7 $\pm$ 2.4 & \textbf{100.0} & 0.999 & 0.183 & 25.2 \\
+\midrule
+256 & Log-det (adapt.) & 11.7 $\pm$ 4.7 & -- & 1.000 & 0.285 & 51.8 \\
+ & CSB (adapt.) & 13.3 $\pm$ 6.2 & -- & 0.999 & 0.133 & 73.6 \\
+ & VICReg & 53.3 $\pm$ 2.4 & -- & 1.000 & 0.163 & 28.7 \\
+\bottomrule
+\end{tabular}
